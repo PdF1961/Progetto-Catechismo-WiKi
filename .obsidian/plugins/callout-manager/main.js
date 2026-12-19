@@ -3103,7 +3103,7 @@ var SelectIconPane = class extends UIPane {
     }
     gridEl.addEventListener("click", ({ targetNode }) => {
       for (; targetNode != null && targetNode !== gridEl; targetNode = targetNode.parentElement) {
-        if (!(targetNode instanceof HTMLElement))
+        if (!(targetNode && targetNode.nodeType === 1))
           continue;
         const iconId = targetNode.getAttribute("data-icon-id");
         if (iconId != null) {
@@ -3713,7 +3713,7 @@ var ManageCalloutsPane = class extends UIPane {
     let id = null;
     let action = null;
     for (let target = evt.targetNode; target != null && (id == null || action == null); target = target?.parentElement) {
-      if (!(target instanceof Element))
+      if (!(target && target.nodeType === 1))
         continue;
       if (id == null) {
         id = target.getAttribute("data-callout-manager-callout");
